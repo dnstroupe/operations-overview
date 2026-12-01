@@ -56,7 +56,7 @@ function renderCharts(rows) {
   const totals = weeks.map(week => rows.filter(task => task.completed && day(task.completed) >= day(week) && day(task.completed) < day(week)+7*86400000 && day(task.completed) <= day(SNAPSHOT)).length);
   const peak = Math.max(...totals, 1);
   $('trend').innerHTML = weeks.map((week,i) => `<div class="week"><b>${totals[i]}</b><span class="bar" aria-hidden="true" style="height:${totals[i]/peak*95}px"></span><span>${fmt(week)}</span></div>`).join('');
-  $('trend-table').querySelector('tbody').innerHTML = weeks.map((week,i) => `<tr><th scope="row">${fmt(week)}${i === weeks.length-1 ? ' (partial)' : ''}</th><td>${totals[i]}</td></tr>`).join('');
+  $('trend-table').querySelector('tbody').innerHTML = weeks.map((week,i) => `<tr><th scope="row">${fmt(week)}${i === weeks.length-1 && new Date(day(SNAPSHOT)).getUTCDay() !== 0 ? ' (partial)' : ''}</th><td>${totals[i]}</td></tr>`).join('');
 }
 
 function openRequest(button) {
