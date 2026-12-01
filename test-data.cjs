@@ -39,3 +39,8 @@ assert.equal(filterRequests([{...TASKS[0],due:'2026-11-18'}],{status:'due'}).len
 assert.equal(filterRequests([{...TASKS[0],due:'2026-11-19'}],{status:'due'}).length,0);
 assert.equal(filterRequests([{...TASKS[0],due:'2026-11-10'}],{status:'due'}).length,0);
 console.log('Passed: KPI drilldown counts, team scope, and seven day boundaries.');
+
+const {trendWeekStarts} = require('./data.js');
+assert.deepEqual(trendWeekStarts(), ['2026-10-05','2026-10-12','2026-10-19','2026-10-26','2026-11-02','2026-11-09']);
+assert.equal(trendWeekStarts('2027-01-03').at(-1), '2026-12-28');
+assert.equal(trendWeekStarts('2027-01-04').at(-1), '2027-01-04');

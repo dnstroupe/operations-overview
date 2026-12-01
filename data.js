@@ -37,6 +37,14 @@ function sortRequests(rows, sort='attention') {
     a.due.localeCompare(b.due) || a.id.localeCompare(b.id)
   );
 }
+function trendWeekStarts(snapshot = SNAPSHOT) {
+  const end = new Date(day(snapshot));
+  const daysSinceMonday = (end.getUTCDay() + 6) % 7;
+  const monday = end.getTime() - daysSinceMonday * 86400000;
+  return Array.from({length: 6}, (_, i) =>
+    new Date(monday - (5 - i) * 7 * 86400000).toISOString().slice(0, 10)
+  );
+}
 function scheduleState(t) {
   if (t.completed) return day(t.completed) <= day(t.due) ? 'Completed on time' : 'Completed late';
   return overdue(t) ? 'Overdue' : 'Upcoming';
@@ -51,4 +59,4 @@ function requestsCsv(rows) {
   };
   return [fields.join(','), ...rows.map(t => fields.map(key => cell(key === 'schedule' ? scheduleState(t) : key === 'snapshot' ? SNAPSHOT : t[key])).join(','))].join('\r\n');
 }
-if (typeof module !== 'undefined') module.exports = {TASKS, SNAPSHOT, overdue, daysUntil, summarize, day, filterRequests, sortRequests, scheduleState, requestsCsv};
+if (typeof module !== 'undefined') module.exports = {TASKS, SNAPSHOT, overdue, daysUntil, summarize, day, filterRequests, sortRequests, trendWeekStarts, scheduleState, requestsCsv};
